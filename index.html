@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connectify – Where Talent Meets Opportunity</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/profile.css">
+<link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     GLOBAL UI (toast, loading, modals)
+════════════════════════════════════ -->
+<div id="toast">
+  <i class="fas fa-check-circle t-icon"></i>
+  <span id="toast-msg">Success!</span>
+</div>
+  <div id="notif-box"
+     style="position:fixed; right:10px; top:70px; background:#fff; padding:10px; z-index:999;">
+  </div>
+  <div id="loading"></div>
+  <div class="spinner"></div>
+  <p id="loading-msg">Loading…</p>
+</div>
+
+<!-- Modal: Edit Skills -->
+<div class="modal-overlay" id="modal-skills">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fas fa-code" style="color:var(--accent)"></i> Edit Skills</h3>
+      <button class="modal-close" onclick="closeModal('modal-skills')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="skills-edit-wrap" id="se-tags"></div>
+    <div class="skills-input-wrap" style="margin-bottom:16px">
+      <input type="text" id="se-input" placeholder="Type a skill and press Enter…"
+             onkeydown="if(event.key==='Enter'){event.preventDefault();addSkillEdit()}">
+      <button class="btn btn-sm" onclick="addSkillEdit()">Add</button>
+    </div>
+    <button class="btn-submit" onclick="saveSkills()">
+      <i class="fas fa-save"></i> Save Skills
+    </button>
+  </div>
+</div>
+
+<!-- Modal: Quick Chat -->
+<div class="modal-overlay" id="modal-chat">
+  <div class="modal" style="max-width:680px;padding:0;overflow:hidden;display:flex;flex-direction:column;height:75vh">
+    <div class="chat-win-header" style="padding:16px 20px">
+      <div class="cu-avatar" id="chat-modal-av">?</div>
+      <div style="flex:1">
+        <div class="cw-name" id="chat-modal-name">Chat</div>
+        <div class="cw-status">Online</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-chat')"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="chat-modal-msgs" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)"></div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-modal-input" placeholder="Type a message…"
+             onkeydown="if(event.key==='Enter') sendModalMsg()">
+      <button class="chat-send-btn" onclick="sendModalMsg()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Connect Request -->
+<div class="modal-overlay" id="modal-connect">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Send Connection Request</h3>
+      <button class="modal-close" onclick="closeModal('modal-connect')"><i class="fas fa-times"></i></button>
+    </div>
+    <p style="color:var(--text2);font-size:14px;margin-bottom:20px">
+      Sending request to <strong id="conn-target-name"></strong>
+    </p>
+    <div class="form-group">
+      <label>Add a personal note (optional)</label>
+      <textarea id="conn-note" placeholder="Hi! I'd love to connect…" rows="3"></textarea>
+    </div>
+    <button class="btn-submit" onclick="confirmConnect()">
+      <i class="fas fa-user-plus"></i> Send Request
+    </button>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     PAGE 1: LANDING
+════════════════════════════════════ -->
+<div id="page-landing" class="page active">
+
+<nav class="lnav" id="lnav">
+  <div class="logo" onclick="showPage('page-landing')">
+    <div class="logo-icon">C</div>
+    <div class="logo-text"><span>Connect</span>ify</div>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#how-it-works">How It Works</a>
+  </div>
+  <div class="nav-btns">
+    <button class="btn btn-ghost btn-sm" onclick="showPage('page-login')">Log In</button>
+    <button class="btn btn-primary btn-sm" onclick="showPage('page-login')">Get Started</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><div class="hero-badge-dot"></div>AI-Powered Student Network</div>
+    <h1>Where <span class="grad-text">Talent</span><br>Meets Opportunity</h1>
+    <p class="hero-tagline">The smart platform connecting students with top employers</p>
+    <div class="hero-sub">
+      <span>Connect</span><div class="hero-dot"></div>
+      <span>Collaborate</span><div class="hero-dot"></div>
+      <span>Conquer</span>
+    </div>
+    <div class="hero-actions">
+      <button class="btn btn-primary btn-lg" onclick="showPage('page-login')">
+        <i class="fas fa-rocket"></i> Join as Student
+      </button>
+      <button class="btn btn-ghost btn-lg" onclick="showPage('page-login')">
+        <i class="fas fa-briefcase"></i> Hire Talent
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">50K+</div><div class="stat-label">Students Registered</div></div>
+  <div class="stat-item"><div class="stat-num">3K+</div><div class="stat-label">Companies Hiring</div></div>
+  <div class="stat-item"><div class="stat-num">12K+</div><div class="stat-label">Opportunities Posted</div></div>
+  <div class="stat-item"><div class="stat-num">89%</div><div class="stat-label">Placement Rate</div></div>
+</div>
+
+<section class="page-section" id="services" style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-tag">Our Services</div>
+    <h2 class="section-title">Everything You Need<br>to Launch Your Career</h2>
+    <p class="section-sub">From smart profiles to direct recruiter connections.</p>
+    <div class="services-grid">
+      <div class="service-card"><div class="svc-icon g1"><i class="fas fa-id-badge"></i></div><h3>Smart Profile Builder</h3><p>Create a rich profile with skills, projects, certifications and achievements.</p></div>
+      <div class="service-card"><div class="svc-icon g2"><i class="fas fa-magic"></i></div><h3>AI Opportunity Match</h3><p>Our AI matches you with jobs and internships based on your unique profile.</p></div>
+      <div class="service-card"><div class="svc-icon g3"><i class="fas fa-handshake"></i></div><h3>Direct Recruiter Connect</h3><p>Get direct messages from verified recruiters at top companies.</p></div>
+      <div class="service-card"><div class="svc-icon g4"><i class="fas fa-file-upload"></i></div><h3>Document Vault</h3><p>Securely upload and share your certificates and project files.</p></div>
+      <div class="service-card"><div class="svc-icon g5"><i class="fas fa-trophy"></i></div><h3>Achievement Showcase</h3><p>Highlight hackathons and competitions to stand out.</p></div>
+      <div class="service-card"><div class="svc-icon g6"><i class="fas fa-comments"></i></div><h3>Peer Collaboration</h3><p>Find teammates for projects, study groups, and startup ideas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" id="how-it-works">
+  <div class="container">
+    <div class="section-tag">How It Works</div>
+    <h2 class="section-title">Get Started in Minutes</h2>
+    <p class="section-sub">Four simple steps from sign-up to your dream opportunity.</p>
+    <div class="hiw-grid">
+      <div class="hiw-step"><div class="hiw-num">01</div><h4>Create Account</h4><p>Sign up as a student or employee.</p></div>
+      <div class="hiw-step"><div class="hiw-num">02</div><h4>Build Profile</h4><p>Add skills, projects, and certifications.</p></div>
+      <div class="hiw-step"><div class="hiw-num">03</div><h4>Get Matched</h4><p>AI finds the best opportunities for you.</p></div>
+      <div class="hiw-step"><div class="hiw-num">04</div><h4>Land the Role</h4><p>Connect, apply, and start your journey.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section">
+  <h2>Ready to <span class="grad-text">Conquer</span><br>Your Career?</h2>
+  <p>Join 50,000+ students already building their future.</p>
+  <button class="btn btn-primary btn-lg" onclick="showPage('page-login')">
+    <i class="fas fa-rocket"></i> Start Your Journey Today
+  </button>
+</div>
+
+<footer class="site-footer">
+  <div class="logo" style="justify-content:center;margin-bottom:8px">
+    <div class="logo-icon">C</div>
+    <div class="logo-text"><span>Connect</span>ify</div>
+  </div>
+  <div class="footer-links">
+    <a href="#">About</a><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Connectify. All rights reserved.</div>
+</footer>
+
+</div><!-- /page-landing -->
+
+
+<!-- ════════════════════════════════════
+     PAGE 2: LOGIN
+════════════════════════════════════ -->
+<div id="page-login" class="page">
+<div class="auth-bg-page">
+  <button class="back-btn" onclick="showPage('page-landing')">
+    <i class="fas fa-arrow-left"></i> Back
+  </button>
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-icon">C</div>
+      <div class="logo-text"><span>Connect</span>ify</div>
+    </div>
+    <h2 class="auth-title">Welcome Back</h2>
+    <p class="auth-sub">Sign in to your account to continue</p>
+    <div class="role-select">
+      <button class="role-btn active" id="role-student-btn" onclick="selectRole('student')">
+        <i class="fas fa-user-graduate"></i><span>Student</span>
+      </button>
+      <button class="role-btn" id="role-employee-btn" onclick="selectRole('employee')">
+        <i class="fas fa-briefcase"></i><span>Employee</span>
+      </button>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="login-email" placeholder="you@example.com">
+    </div>
+  <div class="form-group">
+    <label>Password</label>
+    <div style="position:relative">
+      <input type="password" id="login-password"
+         placeholder="Enter your password"
+         onkeydown="if(event.key==='Enter') handleLogin()">
+      <i class="fas fa-eye"
+          onclick="togglePassword('login-password', this)"
+          style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer;">
+      </i>
+    </div>
+  </div>
+    <button class="btn-submit" onclick="handleLogin()">
+      <i class="fas fa-sign-in-alt"></i> Sign In
+    </button>
+    <div class="auth-switch" style="margin-top:16px">
+      Don't have an account? <a onclick="goToRegister()">Create Account</a>
+    </div>
+  </div>
+</div>
+</div><!-- /page-login -->
+
+
+<!-- ════════════════════════════════════
+     PAGE 3: REGISTER STUDENT
+════════════════════════════════════ -->
+<div id="page-register-student" class="page">
+<div class="auth-bg-page" style="align-items:flex-start;padding-top:80px">
+  <button class="back-btn" onclick="showPage('page-login')">
+    <i class="fas fa-arrow-left"></i> Back
+  </button>
+  <div class="auth-card auth-card-wide">
+    <div class="auth-logo">
+      <div class="logo-icon">C</div>
+      <div class="logo-text"><span>Connect</span>ify</div>
+    </div>
+    <h2 class="auth-title">Create Student Profile</h2>
+    <p class="auth-sub">Fill in your details to join the Connectify network</p>
+
+    <div class="avatar-wrap">
+      <div class="av-prev" id="s-av-prev"><i class="fas fa-user" style="font-size:28px;color:#fff"></i></div>
+      <div class="upload-area" style="flex:1">
+        <input type="file" accept="image/*" onchange="previewAvatar(this,'s-av-prev')">
+        <div class="u-icon"><i class="fas fa-camera"></i></div>
+        <p>Upload photo (JPG / PNG)</p>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="fs-title"><i class="fas fa-user"></i> Basic Information</div>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="s-name" placeholder="e.g. Rahul Kumar"></div>
+        <div class="form-group"><label>Student ID *</label><input type="text" id="s-id" placeholder="e.g. 21CSE1234"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Age</label><input type="number" id="s-age" placeholder="21" min="16" max="40"></div>
+        <div class="form-group"><label>Gender</label>
+          <select id="s-gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Email *</label><input type="email" id="s-email" placeholder="you@example.com"></div>
+        <div class="form-group"><label>Password *</label><input type="password" id="s-password" placeholder="Min 6 characters"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>College / University</label><input type="text" id="s-college" placeholder="e.g. NIT Warangal"></div>
+        <div class="form-group"><label>Department</label><input type="text" id="s-dept" placeholder="e.g. Computer Science"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Year of Study</label>
+          <select id="s-year"><option value="">Select</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Postgraduate</option></select>
+        </div>
+        <div class="form-group"><label>Graduation Year</label><input type="number" id="s-grad" placeholder="e.g. 2026" min="2024" max="2035"></div>
+      </div>
+      <div class="form-group"><label>CGPA / Percentage</label><input type="text" id="s-cgpa" placeholder="e.g. 8.5 CGPA or 85%"></div>
+    </div>
+
+    <div class="form-section">
+      <div class="fs-title"><i class="fas fa-code"></i> Skills</div>
+      <div class="skills-input-wrap">
+        <input type="text" id="s-skill-input" placeholder="e.g. Python, React, Machine Learning…"
+               onkeydown="if(event.key==='Enter'){event.preventDefault();addTag('s-skill-input','s-tags')}">
+        <button class="btn btn-sm" onclick="addTag('s-skill-input','s-tags')">Add</button>
+      </div>
+      <div class="skill-tags-wrap" id="s-tags"></div>
+    </div>
+
+    <div class="form-section">
+      <div class="fs-title"><i class="fas fa-project-diagram"></i> Projects</div>
+      <div class="form-group"><label>Project Title</label><input type="text" id="s-proj-title" placeholder="e.g. AI Chatbot for Students"></div>
+      <div class="form-group"><label>Description</label><textarea id="s-proj-desc" placeholder="Technologies used, outcome, impact…"></textarea></div>
+      <div class="form-group"><label>GitHub / Demo Link</label><input type="url" id="s-proj-link" placeholder="https://github.com/…"></div>
+    </div>
+
+    <div class="form-section">
+      <div class="fs-title"><i class="fas fa-award"></i> Certifications</div>
+      <div class="form-row">
+        <div class="form-group"><label>Certification Name</label><input type="text" id="s-cert-name" placeholder="e.g. AWS Cloud Practitioner"></div>
+        <div class="form-group"><label>Issuing Organization</label><input type="text" id="s-cert-org" placeholder="e.g. Amazon Web Services"></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="fs-title"><i class="fas fa-building"></i> Internships</div>
+      <div class="form-row">
+        <div class="form-group"><label>Company</label><input type="text" id="s-intern-co" placeholder="e.g. TCS, Infosys…"></div>
+        <div class="form-group"><label>Your Role</label><input type="text" id="s-intern-role" placeholder="e.g. Web Developer Intern"></div>
+      </div>
+      <div class="form-group"><label>Duration</label><input type="text" id="s-intern-dur" placeholder="e.g. May–July 2024"></div>
+    </div>
+
+    <div class="form-section">
+      <div class="fs-title"><i class="fas fa-trophy"></i> Events &amp; Competitions</div>
+      <div class="form-row">
+        <div class="form-group"><label>Event Name</label><input type="text" id="s-event-name" placeholder="e.g. Smart India Hackathon 2024"></div>
+        <div class="form-group"><label>Achievement</label><input type="text" id="s-event-role" placeholder="e.g. Winner, Finalist"></div>
+      </div>
+      <div class="form-group"><label>Year</label><input type="number" id="s-event-year" placeholder="2024" min="2000" max="2030"></div>
+    </div>
+
+    <button class="btn-submit" onclick="handleStudentRegister()">
+      <i class="fas fa-rocket"></i> Create My Profile
+    </button>
+
+    <div class="activation-box hidden" id="s-activation-box">
+      <h4><i class="fas fa-envelope-open-text"></i> Activate Your Account</h4>
+      <p>Your account is created! In a real app this link would be emailed to you. Click the button below to activate and log in:</p>
+      <a class="activation-link" id="s-activation-link" href="#" target="_blank">#</a>
+      <button class="activate-now-btn" onclick="activateNow()">✅ Click to Activate & Continue</button>
+    </div>
+
+    <div class="auth-switch">Already have an account? <a onclick="showPage('page-login')">Sign In</a></div>
+  </div>
+</div>
+</div><!-- /page-register-student -->
+
+
+<!-- ════════════════════════════════════
+     PAGE 4: REGISTER EMPLOYEE
+════════════════════════════════════ -->
+<div id="page-register-employee" class="page">
+<div class="auth-bg-page" style="align-items:flex-start;padding-top:80px">
+  <button class="back-btn" onclick="showPage('page-login')">
+    <i class="fas fa-arrow-left"></i> Back
+  </button>
+  <div class="auth-card auth-card-wide">
+    <div class="auth-logo">
+      <div class="logo-icon">C</div>
+      <div class="logo-text"><span>Connect</span>ify</div>
+    </div>
+    <h2 class="auth-title">Create Employee Profile</h2>
+    <p class="auth-sub">Hire top talent from our verified student network</p>
+
+    <div class="avatar-wrap">
+      <div class="av-prev" id="e-av-prev"><i class="fas fa-user-tie" style="font-size:28px;color:#fff"></i></div>
+      <div class="upload-area" style="flex:1">
+        <input type="file" accept="image/*" onchange="previewAvatar(this,'e-av-prev')">
+        <div class="u-icon"><i class="fas fa-camera"></i></div>
+        <p>Upload professional photo</p>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="fs-title"><i class="fas fa-user-tie"></i> Personal Information</div>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="e-name" placeholder="e.g. Sneha Patel"></div>
+        <div class="form-group"><label>Employee ID *</label><input type="text" id="e-id" placeholder="e.g. EMP20240012"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Age</label><input type="number" id="e-age" placeholder="28" min="18" max="70"></div>
+        <div class="form-group"><label>Gender</label>
+          <select id="e-gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Email *</label><input type="email" id="e-email" placeholder="you@company.com"></div>
+        <div class="form-group"><label>Password *</label><input type="password" id="e-password" placeholder="Min 6 characters"></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="fs-title"><i class="fas fa-briefcase"></i> Professional Details</div>
+      <div class="form-row">
+        <div class="form-group"><label>Company Name *</label><input type="text" id="e-company" placeholder="e.g. Google India"></div>
+        <div class="form-group"><label>Your Designation</label><input type="text" id="e-role" placeholder="e.g. Senior Software Engineer"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Industry</label>
+          <select id="e-industry"><option value="">Select</option><option>Technology</option><option>Finance</option><option>Healthcare</option><option>Education</option><option>E-Commerce</option><option>Manufacturing</option><option>Consulting</option><option>Startups</option><option>Government</option><option>Other</option></select>
+        </div>
+        <div class="form-group"><label>Years of Experience</label><input type="number" id="e-exp" placeholder="e.g. 5" min="0" max="50"></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="fs-title"><i class="fas fa-code"></i> Skills / Domain Expertise</div>
+      <div class="skills-input-wrap">
+        <input type="text" id="e-skill-input" placeholder="e.g. Machine Learning, Java, Cloud…"
+               onkeydown="if(event.key==='Enter'){event.preventDefault();addTag('e-skill-input','e-tags')}">
+        <button class="btn btn-sm" onclick="addTag('e-skill-input','e-tags')">Add</button>
+      </div>
+      <div class="skill-tags-wrap" id="e-tags"></div>
+    </div>
+
+    <div class="form-section">
+      <div class="fs-title"><i class="fas fa-university"></i> College Projects</div>
+      <div class="form-group"><label>Project Title</label><input type="text" id="e-cpj-title" placeholder="e.g. Smart Traffic Management System"></div>
+      <div class="form-group"><label>Description</label><textarea id="e-cpj-desc" placeholder="Technologies, outcome…"></textarea></div>
+    </div>
+
+    <div class="form-section">
+      <div class="fs-title"><i class="fas fa-building"></i> Work Projects</div>
+      <div class="form-group"><label>Project Title</label><input type="text" id="e-wpj-title" placeholder="e.g. Cloud Migration for Enterprise Client"></div>
+      <div class="form-group"><label>Description</label><textarea id="e-wpj-desc" placeholder="Your role, impact, technologies…"></textarea></div>
+    </div>
+
+    <button class="btn-submit" onclick="handleEmployeeRegister()">
+      <i class="fas fa-briefcase"></i> Create My Profile
+    </button>
+
+    <div class="activation-box hidden" id="e-activation-box">
+      <h4><i class="fas fa-envelope-open-text"></i> Activate Your Account</h4>
+      <p>Account created! Click below to activate and log in:</p>
+      <a class="activation-link" id="e-activation-link" href="#" target="_blank">#</a>
+      <button class="activate-now-btn" onclick="activateNow()">✅ Click to Activate & Continue</button>
+    </div>
+
+    <div class="auth-switch">Already have an account? <a onclick="showPage('page-login')">Sign In</a></div>
+  </div>
+</div>
+</div><!-- /page-register-employee -->
+<div id="job-post-box">
+  <h3>Post a Job</h3>
+  <input id="job-title" placeholder="Job Title">
+  <input id="job-company" placeholder="Company">
+  <input id="job-skills" placeholder="Skills (comma separated)">
+  <button onclick="postJob()">Post Job</button>
+</div>
+
+
+<!-- ════════════════════════════════════
+     PAGE 5: PROFILE DASHBOARD
+════════════════════════════════════ -->
+<div id="page-profile" class="page">
+
+<nav class="prof-nav">
+  <div class="pnav-logo" onclick="showPage('page-landing')"><span>Connect</span>ify</div>
+  <div class="pnav-search">
+    <i class="fas fa-search"></i>
+    <input type="text" id="global-search" placeholder="Search students, companies, skills…"
+           oninput="handleSearch(this.value)">
+  </div>
+  <div class="pnav-actions">
+    <div class="pnav-icon" title="Messages" onclick="showPage('page-chat')">
+      <i class="fas fa-comment-dots"></i>
+    </div>
+    <div class="pnav-icon" title="Notifications">
+      <i class="fas fa-bell"></i>
+      <div class="notif-dot"></div>
+    </div>
+    <div class="pnav-user">
+      <div class="pnav-avatar" id="nav-avatar">?</div>
+      <span class="pnav-name" id="nav-name">User</span>
+    </div>
+  </div>
+</nav>
+
+<div class="prof-layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="prof-sidebar">
+    <div class="identity-card">
+      <div class="id-cover" id="id-cover"></div>
+      <div class="id-body">
+        <div class="id-avatar" id="id-avatar"><span>?</span></div>
+        <div class="id-name" id="id-name">User Name</div>
+        <div class="id-sub"  id="id-sub">Loading…</div>
+        <div id="id-badge" class="badge badge-student" style="margin-top:6px">
+          <i class="fas fa-graduation-cap"></i> Student
+        </div>
+        <div class="id-skills" id="id-skills"></div>
+        <div class="id-stats">
+          <div class="id-stat"><div class="id-stat-n" id="stat-conn">0</div><div class="id-stat-l">Connections</div></div>
+          <div class="id-stat"><div class="id-stat-n" id="stat-views">0</div><div class="id-stat-l">Views</div></div>
+          <div class="id-stat"><div class="id-stat-n" id="stat-applied">0</div><div class="id-stat-l">Applied</div></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sid-menu">
+      <div class="sid-item active"   onclick="setSidTab(this,'tab-home')"><i class="fas fa-home"></i> Home Feed</div>
+      <div class="sid-item"          onclick="setSidTab(this,'tab-profile')"><i class="fas fa-user"></i> My Profile</div>
+      <div class="sid-item"          onclick="setSidTab(this,'tab-opps')"><i class="fas fa-briefcase"></i> Opportunities</div>
+      <div class="sid-item"          onclick="setSidTab(this,'tab-network')"><i class="fas fa-users"></i> Network</div>
+      <div class="sid-item"          onclick="showPage('page-chat')"><i class="fas fa-comment-dots"></i> Messages</div>
+      <div class="sid-item"          onclick="setSidTab(this,'tab-settings')"><i class="fas fa-cog"></i> Settings</div>
+      <div class="sid-item danger"   onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+    </nav>
+
+    <div class="match-widget">
+      <div class="mw-title"><i class="fas fa-magic" style="color:var(--accent)"></i> AI Match Score</div>
+      <div id="match-bars"></div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="prof-main" id="prof-main">
+
+    <!-- TAB: HOME FEED -->
+    <div id="tab-home">
+
+      <div class="content-card">
+        <div class="cc-header">
+          <div class="cc-title"><i class="fas fa-user" style="color:var(--accent)"></i> About</div>
+          <button class="edit-btn" onclick="editAbout()"><i class="fas fa-pen"></i> Edit</button>
+        </div>
+        <div class="cc-body">
+          <p id="prof-about" style="color:var(--text2);font-size:14px;margin-bottom:16px">
+            Passionate student building the future through technology. Always seeking exciting opportunities.
+          </p>
+          <div class="info-list">
+            <div class="info-item"><div class="info-icon ii-blue"><i class="fas fa-id-badge"></i></div><div class="info-content"><label>ID</label><span id="info-id">—</span></div></div>
+            <div class="info-item"><div class="info-icon ii-green"><i class="fas fa-calendar-alt"></i></div><div class="info-content"><label>Age</label><span id="info-age">—</span></div></div>
+            <div class="info-item"><div class="info-icon ii-purple"><i class="fas fa-venus-mars"></i></div><div class="info-content"><label>Gender</label><span id="info-gender">—</span></div></div>
+            <div class="info-item"><div class="info-icon ii-gold"><i class="fas fa-envelope"></i></div><div class="info-content"><label>Email</label><span id="info-email">—</span></div></div>
+            <div class="info-item"><div class="info-icon ii-cyan"><i class="fas fa-graduation-cap"></i></div><div class="info-content"><label>Institution</label><span id="info-college">—</span></div></div>
+            <div class="info-item"><div class="info-icon ii-pink"><i class="fas fa-star"></i></div><div class="info-content"><label>CGPA / Exp</label><span id="info-cgpa">—</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="cc-header">
+          <div class="cc-title"><i class="fas fa-code" style="color:var(--accent2)"></i> Skills</div>
+          <button class="edit-btn" onclick="openSkillsModal()"><i class="fas fa-pen"></i> Edit</button>
+        </div>
+        <div class="cc-body">
+          <div class="skills-display" id="prof-skills">
+            <span style="color:var(--text3)">No skills added yet</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="cc-header">
+          <div class="cc-title"><i class="fas fa-project-diagram" style="color:var(--accent3)"></i> Projects</div>
+          <button class="edit-btn" onclick="editProject()"><i class="fas fa-pen"></i> Edit</button>
+        </div>
+        <div class="cc-body" id="proj-section">
+          <div class="exp-list">
+            <div class="exp-item">
+              <div class="exp-icon"><i class="fas fa-robot"></i></div>
+              <div class="exp-content">
+                <h4 id="proj-title">My Project</h4>
+                <p id="proj-desc" style="color:var(--text2);font-size:13px">Project description.</p>
+                <div class="exp-date"><a id="proj-link" class="exp-link" href="#"></a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="cc-header">
+          <div class="cc-title"><i class="fas fa-award" style="color:var(--gold)"></i> Certifications</div>
+        </div>
+        <div class="cc-body">
+          <div class="cert-grid">
+            <div class="cert-card">
+              <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+              <div class="cert-info"><h5 id="cert-name">Certification</h5><p id="cert-org">Issuer</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-card" id="internship-card">
+        <div class="cc-header">
+          <div class="cc-title"><i class="fas fa-building" style="color:var(--green)"></i> Internships</div>
+        </div>
+        <div class="cc-body">
+          <div class="exp-list">
+            <div class="exp-item">
+              <div class="exp-icon" style="color:var(--green)"><i class="fas fa-laptop-code"></i></div>
+              <div class="exp-content">
+                <h4 id="intern-co">Company</h4>
+                <p id="intern-role" style="color:var(--text2);font-size:13px">Role</p>
+                <div class="exp-date" id="intern-dur"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-card" id="events-card">
+        <div class="cc-header">
+          <div class="cc-title"><i class="fas fa-trophy" style="color:var(--pink)"></i> Events &amp; Competitions</div>
+        </div>
+        <div class="cc-body">
+          <div class="exp-list">
+            <div class="exp-item">
+              <div class="exp-icon" style="color:var(--gold)"><i class="fas fa-medal"></i></div>
+              <div class="exp-content">
+                <h4 id="event-name">Event</h4>
+                <p id="event-role" style="color:var(--text2);font-size:13px">Role</p>
+                <div class="exp-date" id="event-year"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-card" id="opp-card">
+        <div class="cc-header">
+          <div class="cc-title"><i class="fas fa-briefcase" style="color:var(--accent)"></i> Recommended Opportunities</div>
+          <button class="edit-btn" onclick="setSidTab(document.querySelector('.sid-item[onclick*=tab-opps]'),'tab-opps')">View All</button>
+        </div>
+        <div class="cc-body" id="opp-list">
+          <p style="color:var(--text3)">Add skills to see matched opportunities</p>
+        </div>
+      </div>
+
+      <div class="content-card hidden" id="talent-card">
+        <div class="cc-header">
+          <div class="cc-title"><i class="fas fa-users" style="color:var(--gold)"></i> Top Candidate Matches</div>
+        </div>
+        <div class="cc-body" id="talent-list"></div>
+      </div>
+
+    </div><!-- /tab-home -->
+
+    <!-- TAB: MY PROFILE -->
+    <div id="tab-profile" class="hidden">
+      <div class="content-card">
+        <div class="cc-header">
+          <div class="cc-title"><i class="fas fa-user" style="color:var(--accent)"></i> My Full Profile</div>
+        </div>
+        <div class="cc-body" id="full-profile-view"></div>
+      </div>
+    </div>
+
+    <!-- TAB: OPPORTUNITIES -->
+    <div id="tab-opps" class="hidden">
+      <div class="content-card">
+        <div class="cc-header">
+          <div class="cc-title"><i class="fas fa-briefcase" style="color:var(--accent)"></i> All Opportunities</div>
+        </div>
+        <div class="cc-body">
+          <div class="opp-list">
+            <div class="opp-card"><div class="opp-info"><h4>Full Stack Developer</h4><p><i class="fas fa-building"></i> Infosys · Hyderabad</p><div class="opp-tags"><span class="opp-tag opp-full">Full-time</span><span class="opp-tag opp-tech">React · Node.js</span></div></div><button class="btn btn-primary btn-sm" onclick="toast('Applied! 🚀')">Apply</button></div>
+            <div class="opp-card"><div class="opp-info"><h4>ML Research Intern</h4><p><i class="fas fa-building"></i> Wipro · Remote</p><div class="opp-tags"><span class="opp-tag opp-intern">Internship</span><span class="opp-tag opp-tech">Python · ML</span></div></div><button class="btn btn-primary btn-sm" onclick="toast('Applied! 🚀')">Apply</button></div>
+            <div class="opp-card"><div class="opp-info"><h4>Data Analyst</h4><p><i class="fas fa-building"></i> Deloitte · Bangalore</p><div class="opp-tags"><span class="opp-tag opp-intern">Part-time</span><span class="opp-tag opp-tech">SQL · Excel</span></div></div><button class="btn btn-primary btn-sm" onclick="toast('Applied! 🚀')">Apply</button></div>
+            <div class="opp-card"><div class="opp-info"><h4>UI/UX Designer</h4><p><i class="fas fa-building"></i> Swiggy · Bangalore</p><div class="opp-tags"><span class="opp-tag opp-full">Full-time</span><span class="opp-tag opp-tech">Figma · Design</span></div></div><button class="btn btn-primary btn-sm" onclick="toast('Applied! 🚀')">Apply</button></div>
+            <div class="opp-card"><div class="opp-info"><h4>Backend Developer Intern</h4><p><i class="fas fa-building"></i> Razorpay · Remote</p><div class="opp-tags"><span class="opp-tag opp-intern">Internship</span><span class="opp-tag opp-tech">Node.js · MongoDB</span></div></div><button class="btn btn-primary btn-sm" onclick="toast('Applied! 🚀')">Apply</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: NETWORK -->
+    <div id="tab-network" class="hidden">
+      <div class="content-card">
+        <div class="cc-header">
+          <div class="cc-title"><i class="fas fa-users" style="color:var(--accent2)"></i> All Users on Connectify</div>
+        </div>
+        <div class="cc-body" id="all-users-list">
+          <p style="color:var(--text3)">Loading users…</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: SETTINGS -->
+    <div id="tab-settings" class="hidden">
+      <div class="content-card">
+        <div class="cc-header">
+          <div class="cc-title"><i class="fas fa-cog" style="color:var(--text2)"></i> Account Settings</div>
+        </div>
+        <div class="cc-body">
+          <div class="form-section">
+            <div class="fs-title"><i class="fas fa-lock"></i> Change Password</div>
+            <div class="form-group"><label>Current Password</label><input type="password" id="set-old-pw" placeholder="Current password"></div>
+            <div class="form-group"><label>New Password</label><input type="password" id="set-new-pw" placeholder="New password (min 6 characters)"></div>
+            <button class="btn-submit" onclick="changePassword()"><i class="fas fa-save"></i> Update Password</button>
+          </div>
+          <div class="form-section" style="margin-top:20px;border-color:rgba(255,76,139,.2)">
+            <div class="fs-title" style="color:var(--pink)"><i class="fas fa-trash" style="color:var(--pink)"></i> Danger Zone — Delete Account</div>
+            <p style="font-size:13px;color:var(--text2);margin-bottom:14px">This action is permanent and cannot be undone.</p>
+            <div class="form-group"><label>Confirm with your password</label><input type="password" id="del-pw" placeholder="Enter password to confirm deletion"></div>
+            <button class="btn btn-sm" style="background:var(--pink);color:#fff;border:none;padding:10px 20px;border-radius:10px;font-weight:600;width:100%" onclick="deleteAccount()">
+              <i class="fas fa-trash"></i> Permanently Delete My Account
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- RIGHT PANEL -->
+  <aside class="prof-right">
+    <div class="right-card">
+      <div class="rc-title"><i class="fas fa-users" style="color:var(--accent2)"></i> Suggested Connections</div>
+      <div id="right-connections"><p style="color:var(--text3);font-size:13px">Loading…</p></div>
+    </div>
+    <div class="right-card">
+      <div class="rc-title"><i class="fas fa-chart-line" style="color:var(--accent)"></i> Profile Activity</div>
+      <div style="font-size:13px;color:var(--text2);line-height:2.2">
+        <div>👁 <strong id="act-views" style="color:var(--text1)">—</strong> views this week</div>
+        <div>🔔 <strong style="color:var(--text1)">3</strong> new notifications</div>
+        <div>✉️ <strong style="color:var(--text1)">0</strong> unread messages</div>
+      </div>
+    </div>
+  </aside>
+
+</div><!-- /prof-layout -->
+</div><!-- /page-profile -->
+
+
+<!-- ════════════════════════════════════
+     PAGE 6: CHAT
+════════════════════════════════════ -->
+<div id="page-chat" class="page">
+
+<nav class="prof-nav">
+  <div class="pnav-logo" onclick="showPage('page-profile')"><span>Connect</span>ify</div>
+  <div style="flex:1"></div>
+  <div class="pnav-actions">
+    <button class="btn btn-ghost btn-sm" onclick="showPage('page-profile')">
+      <i class="fas fa-arrow-left"></i> Back to Profile
+    </button>
+    <div class="pnav-avatar" id="chat-nav-av">?</div>
+  </div>
+</nav>
+
+<div class="chat-layout">
+  <div class="chat-list">
+    <div class="chat-list-header">💬 Messages</div>
+    <div class="chat-search">
+      <input type="text" id="chat-search-input" placeholder="Search users…"
+             oninput="filterChatUsers(this.value)">
+    </div>
+    <div class="chat-user-list" id="chat-user-list">
+      <p style="padding:16px;color:var(--text3);font-size:13px">Loading…</p>
+    </div>
+  </div>
+
+  <div class="chat-window">
+    <div class="chat-empty" id="chat-empty">
+      <i class="fas fa-comment-dots"></i>
+      <p>Select a user to start chatting</p>
+    </div>
+    <div class="chat-win-header hidden" id="chat-win-header">
+      <div class="cu-avatar" id="cw-av">?</div>
+      <div>
+        <div class="cw-name" id="cw-name">User</div>
+        <div class="cw-status">Online</div>
+      </div>
+    </div>
+    <div class="chat-messages hidden" id="chat-msgs"></div>
+    <div class="chat-input-row hidden" id="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Type a message…"
+             onkeydown="if(event.key==='Enter') sendMessage()">
+      <button class="chat-send-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /page-chat -->
+
+
+<!-- ════════════════════════════════════
+     SCRIPTS — load order matters!
+════════════════════════════════════ -->
+<script src="js/app.js"></script>
+<script src="js/login.js"></script>
+<script src="js/register.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/chat.js"></script>
+
+</body>
+</html>

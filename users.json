@@ -1,0 +1,82 @@
+[
+  {
+    "type": "student",
+    "name": "raji",
+    "email": "raji@gmail.com",
+    "password": "4facbb3b5ecd655c8a0792c5a84741f6c2b6329b93cda21821f8b72310ede296",
+    "id": "y23cd099",
+    "age": "22",
+    "gender": "Female",
+    "college": "KHIT",
+    "dept": "csd",
+    "year": "2nd Year",
+    "gradYear": "2028",
+    "cgpa": "97",
+    "skills": [
+      "Python, java, html, css, js, github,ml,ai,os"
+    ],
+    "avatarSrc": null,
+    "project": {
+      "title": "",
+      "desc": "",
+      "link": ""
+    },
+    "cert": {
+      "name": "",
+      "org": ""
+    },
+    "internship": {
+      "company": "",
+      "role": "",
+      "duration": ""
+    },
+    "event": {
+      "name": "",
+      "role": "",
+      "year": ""
+    },
+    "uid": "b361e811-838b-4176-a6b0-058a5ffac50a",
+    "activated": true,
+    "createdAt": "2026-03-19T05:01:56.145661"
+  },
+  {
+    "type": "student",
+    "name": "bhavana",
+    "email": "bhavana@gmail.com",
+    "password": "37e3e717c03d6109d13c76015ce6d6412c5cc58e84791f6dea2cbefde1dd47a4",
+    "id": "y23cd043",
+    "age": "20",
+    "gender": "Female",
+    "college": "VVIT",
+    "dept": "csd",
+    "year": "3rd Year",
+    "gradYear": "2027",
+    "cgpa": "82",
+    "skills": [
+      "Python, java, html, css, js, github,ai,ml"
+    ],
+    "avatarSrc": null,
+    "project": {
+      "title": "",
+      "desc": "",
+      "link": ""
+    },
+    "cert": {
+      "name": "",
+      "org": ""
+    },
+    "internship": {
+      "company": "",
+      "role": "",
+      "duration": ""
+    },
+    "event": {
+      "name": "",
+      "role": "",
+      "year": ""
+    },
+    "uid": "4e8ee453-f6e0-4680-a7be-fc1076ddc83a",
+    "activated": true,
+    "createdAt": "2026-03-19T12:56:29.256460"
+  }
+]

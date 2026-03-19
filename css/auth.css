@@ -1,0 +1,36 @@
+/* ═══ AUTH PAGES ═══ */
+.auth-bg-page {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 80px 20px;
+  background: radial-gradient(ellipse 70% 70% at 50% 0%, rgba(124,108,255,.2), transparent);
+  position: relative;
+}
+.auth-card {
+  background: var(--card); border: 1px solid var(--border2);
+  border-radius: var(--r2); padding: 40px;
+  width: 100%; max-width: 520px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.5);
+  position: relative; z-index: 1;
+}
+.auth-card-wide { max-width: 700px; }
+.auth-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; justify-content: center; }
+.auth-title { font-family: var(--font-head); font-size: 28px; font-weight: 800; text-align: center; margin-bottom: 6px; }
+.auth-sub { font-size: 14px; color: var(--text2); text-align: center; margin-bottom: 28px; }
+.back-btn {
+  position: fixed; top: 20px; left: 20px; z-index: 200;
+  background: var(--card); border: 1px solid var(--border2);
+  border-radius: 10px; padding: 9px 16px; font-size: 13px;
+  color: var(--text2); display: flex; align-items: center; gap: 6px; transition: all .2s;
+}
+.back-btn:hover { color: var(--text1); border-color: var(--accent); }
+
+/* ROLE SELECTOR */
+.role-select { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+.role-btn {
+  background: var(--bg2); border: 1.5px solid var(--border); border-radius: 10px; padding: 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: var(--text2); font-size: 13px; transition: all .2s;
+}
+.role-btn i { font-size: 20px; }
+.role-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(124,108,255,.1); }
+.role-btn:hover:not(.active) { border-color: var(--border2); color: var(--text1); }
